@@ -241,6 +241,72 @@
       }
       .status-line{margin-top:26px;font-size:13.5px;color:var(--night-muted);letter-spacing:.06em}
 
+      /* contact + message wall */
+      .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+      @media (max-width:680px){ .contact-grid{grid-template-columns:1fr} }
+      .contact-card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;
+      }
+      .contact-card .chead{display:flex;align-items:center;gap:14px}
+      .contact-card .badge{
+        width:46px;height:46px;border-radius:12px;flex:none;
+        display:flex;align-items:center;justify-content:center;
+        font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;color:#fff;
+      }
+      .badge-x{background:#101418}
+      .badge-mail{background:var(--lamp);font-size:22px}
+      .contact-card h3{font-family:"Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:21px;margin:0;color:var(--ink-strong)}
+      .contact-card .handle{font-size:19px;font-weight:700;color:var(--ink-strong);letter-spacing:.02em;margin:2px 0 0;word-break:break-all}
+      .contact-card .handle small{display:block;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+      .contact-card p.note{margin:0;color:var(--muted);font-size:15px}
+      .contact-card .cactions{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .btn-dark{background:var(--ink-strong);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center}
+      .btn-line{background:transparent;color:var(--ink-strong);border:1px solid var(--line)}
+      .btn-line:focus-visible,.btn-dark:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+      .mini-toast{font-size:13.5px;color:var(--lamp);min-height:1.5em}
+
+      .wall{
+        margin-top:18px;background:var(--night);color:var(--night-ink);
+        border-radius:18px;padding:30px 30px 26px;
+      }
+      @media (prefers-color-scheme: dark){ .wall{border:1px solid var(--line)} }
+      @media (max-width:560px){ .wall{padding:24px 18px 20px} }
+      .wall-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .wall-head h3{font-family:"Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:22px;margin:0;color:#fff}
+      .wall-live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--night-muted);letter-spacing:.06em}
+      .wall-live .pulse{width:8px;height:8px;border-radius:50%;background:var(--lamp);animation:pulse 2.2s ease-in-out infinite}
+      @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+      @media (prefers-reduced-motion: reduce){ .wall-live .pulse{animation:none} }
+      .wall-scroll{
+        margin-top:18px;height:216px;overflow-y:auto;overscroll-behavior:contain;
+        display:flex;flex-direction:column;gap:10px;padding:4px 6px 4px 2px;
+        scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;
+        -webkit-mask-image:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+        mask-image:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+      }
+      .wall-scroll:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+      .wall-msg{
+        background:var(--night-2);border:1px solid rgba(255,255,255,.1);
+        border-radius:12px;padding:14px 18px;flex:none;
+      }
+      .wall-msg .meta{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--night-muted)}
+      .wall-msg .meta b{color:var(--lamp);font-weight:700;font-size:14px}
+      .wall-msg p{margin:4px 0 0;font-size:15.5px;line-height:1.8;color:var(--night-ink)}
+      .wall-msg.mine{border-color:var(--lamp)}
+      .msg-form{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+      .msg-form input,.msg-form textarea{
+        font:inherit;font-size:15px;color:var(--night-ink);
+        background:var(--night-2);border:1px solid rgba(255,255,255,.18);
+        border-radius:10px;padding:10px 14px;min-height:44px;
+      }
+      .msg-form input{flex:0 1 180px}
+      .msg-form textarea{flex:1 1 260px;resize:vertical;line-height:1.6}
+      .msg-form input::placeholder,.msg-form textarea::placeholder{color:var(--night-muted)}
+      .msg-form input:focus,.msg-form textarea:focus{outline:2px solid var(--lamp);outline-offset:1px}
+      .wall-note{margin:14px 0 0;font-size:13.5px;color:var(--night-muted);line-height:1.8}
+      .wall-toast{margin-top:8px;font-size:14px;color:var(--lamp);min-height:1.5em}
+
       footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2.1}
       footer .fname{font-family:"Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:17px;color:var(--ink-strong);letter-spacing:.14em}
     </style>
@@ -399,6 +465,64 @@
         </div>
       </section>
 
+      <!-- contact + message wall -->
+      <section aria-labelledby="contact-h" id="contact">
+        <div class="sec-head">
+          <h2 id="contact-h" data-i18n="contactH">想留一盏灯，先找到我</h2>
+          <p data-i18n="contactSub">云端故里还在筹备中。想第一时间知道进展，或者想把你的故事讲给我听，就从这里找到我。</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <div class="chead">
+              <div class="badge badge-x" aria-hidden="true">𝕏</div>
+              <h3 data-i18n="xRole">X（原 Twitter）</h3>
+            </div>
+            <p class="handle">@guan5guan</p>
+            <p class="note" data-i18n="xNote">云端故里的进展和日常，我会先发在这里。关注我，或者直接私信留言都可以。</p>
+            <div class="cactions">
+              <a class="btn btn-dark" href="https://x.com/guan5guan" target="_blank" rel="noopener noreferrer" data-i18n="xBtn">打开我的 X 主页</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <div class="chead">
+              <div class="badge badge-mail" aria-hidden="true">✉</div>
+              <h3 data-i18n="mailRole">邮箱</h3>
+            </div>
+            <p class="handle">guan5xue@gmail.com</p>
+            <p class="note" data-i18n="mailNote">给我发邮件也可以，进展、想法，或者你的故事，都可以直接写信给我。</p>
+            <div class="cactions">
+              <a class="btn btn-dark" href="mailto:guan5xue@gmail.com" data-i18n="mailBtn">给我发邮件</a>
+              <button type="button" class="btn btn-line" id="copyMailBtn" data-i18n="copyMailBtn">复制邮箱</button>
+              <span class="mini-toast" id="mailToast" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="wall">
+          <div class="wall-head">
+            <h3 data-i18n="wallH">留言墙</h3>
+            <span class="wall-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="wallLive">慢慢滚动中</span></span>
+          </div>
+          <div class="wall-scroll" id="wallScroll" tabindex="0" aria-label="留言墙">
+            <div class="wall-msg">
+              <div class="meta"><b data-i18n="wallM1A">云端故里</b></div>
+              <p data-i18n="wallM1">留言墙刚开张。你可以在下面写一句话，贴在这面墙上——写给故里，写给离开的人，也写给你自己。</p>
+            </div>
+            <div class="wall-msg">
+              <div class="meta"><b data-i18n="wallM2A">云端故里</b></div>
+              <p data-i18n="wallM2">想让我真正看到你的留言，去 X 私信我，或者给我发邮件。这面墙上的字，是留给路过的人看的灯。</p>
+            </div>
+          </div>
+          <form class="msg-form" id="msgForm">
+            <input type="text" id="msgName" maxlength="16" autocomplete="off" data-i18n-ph="namePh" placeholder="你的名字（可不填）" aria-label="你的名字（可不填）" />
+            <textarea id="msgText" rows="2" maxlength="120" required data-i18n-ph="msgPh" placeholder="写一句话，留在这面墙上…" aria-label="写一句话，留在这面墙上"></textarea>
+            <button type="submit" class="btn btn-lamp" data-i18n="postBtn">贴到留言墙</button>
+          </form>
+          <div class="wall-toast" id="wallToast" role="status" aria-live="polite"></div>
+          <p class="wall-note" data-i18n="wallNote">贴到墙上的留言只在你这次打开页面时看得见，刷新就会清空；想真正留给我看，请去 X 私信我，或发邮件到 guan5xue@gmail.com。</p>
+        </div>
+      </section>
+
       <!-- closing + promo copy -->
       <div class="closing">
         <p class="big" data-i18n="closeBig">人不在了，<em>灯还亮着</em>，家还在原地。</p>
@@ -409,6 +533,7 @@
         <div class="copy-actions">
           <button type="button" class="btn btn-lamp" id="copyBtn" data-i18n="copyBtn">复制宣传文案</button>
           <a class="btn btn-ghost" href="#steps-h" style="text-decoration:none;display:inline-flex;align-items:center" data-i18n="seeSteps">看看三步体验</a>
+          <a class="btn btn-ghost" href="#contact" style="text-decoration:none;display:inline-flex;align-items:center" data-i18n="seeContact">找到我 · 留言</a>
         </div>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <p class="status-line" data-i18n="statusLine">云端故里 · 正在筹备中，从第一个小区开始</p>
@@ -472,11 +597,11 @@
           closeBig: "人不在了，<em>灯还亮着</em>，家还在原地。",
           closeP: "云端故里正在从第一个小区开始，一步一步建起来。如果你也想为离开的家人留一盏灯，先把这个地方讲给更多人听。",
           copyBtn: "复制宣传文案", seeSteps: "看看三步体验",
-          copied: "已复制，去发到头条、小红书、抖音或视频号吧。",
+          copied: "已复制，去发到头条、抖音或视频号吧。",
           copyFail: "复制没有成功，可以长按上方文案手动复制。",
           statusLine: "云端故里 · 正在筹备中，从第一个小区开始",
           footName: "云端故里 · 灯火长明",
-          promo: "云端故里 · 灯火长明\n\n这里不是告别的地方，是团圆的另一个样子。\n\n它不是一页纪念页，也不是一个聊天机器人，而是一个虚拟世界：在真实地图上重建你长大的小区，让离开的家人住进来，无病无痛，照常生活、工作、晒太阳。你随时可以回去看看，陪他们说说话，给他们带一束花、一壶茶。\n\n有地方，有人，有时间，有关系——人不在了，灯还亮着，家还在原地。\n\nHome Beyond the Clouds"
+          promo: "云端故里 · 灯火长明\n\n这里不是告别的地方，是团圆的另一个样子。\n\n它不是一页纪念页，也不是一个聊天机器人，而是一个虚拟世界：在真实地图上重建你长大的小区，让离开的家人住进来，无病无痛，照常生活、工作、晒太阳。你随时可以回去看看，陪他们说说话，给他们带一束花、一壶茶。\n\n有地方，有人，有时间，有关系——人不在了，灯还亮着，家还在原地。\n\n找到我：X @guan5guan · 邮箱 guan5xue@gmail.com\n\nHome Beyond the Clouds"
         },
         en: {
           htmlLang: "en",
@@ -532,7 +657,7 @@
           copyFail: "Copy didn't go through — you can long-press the text above to copy it manually.",
           statusLine: "Home Beyond the Clouds · In preparation, starting from the first neighborhood",
           footName: "Home Beyond the Clouds",
-          promo: "Home Beyond the Clouds\n\nThis is not a place for goodbye, but another way to be together.\n\nIt is not a memorial page, and not a single chatbot — it is a virtual world. On the real map, rebuild the neighborhood where you grew up, and let the family who left come home to live, work, and rest — healthy and without pain. Come back anytime to visit, talk, and bring them flowers or tea.\n\nA place, people, time, and bonds — they may be gone, but the light is still on, and home is still there.\n\n云端故里 · 灯火长明"
+          promo: "Home Beyond the Clouds\n\nThis is not a place for goodbye, but another way to be together.\n\nIt is not a memorial page, and not a single chatbot — it is a virtual world. On the real map, rebuild the neighborhood where you grew up, and let the family who left come home to live, work, and rest — healthy and without pain. Come back anytime to visit, talk, and bring them flowers or tea.\n\nA place, people, time, and bonds — they may be gone, but the light is still on, and home is still there.\n\nFind me: X @guan5guan · Email guan5xue@gmail.com\n\n云端故里 · 灯火长明"
         },
         ja: {
           htmlLang: "ja",
@@ -588,7 +713,7 @@
           copyFail: "コピーできませんでした。上の文を長押しして手動でコピーしてください。",
           statusLine: "雲の上の故郷 · 準備中、最初の街から始まります",
           footName: "雲の上の故郷 · 灯りは消えない",
-          promo: "雲の上の故郷\n\nここは別れの場所ではなく、もう一つの再会の場所です。\n\n追悼ページでも、チャットボットでもなく、一つの仮想世界です。本物の地図の上に、あなたが育った街をもう一度つくり、旅立った家族を迎え入れます。痛みもなく、元気に暮らし、働き、陽を浴びて。いつでも会いに行き、話をして、花やお茶を届けることができます。\n\n場所があり、人がいて、時間が流れ、つながりがある——人はもういなくても、灯りは灯っていて、家はそこにあります。\n\n云端故里 · Home Beyond the Clouds"
+          promo: "雲の上の故郷\n\nここは別れの場所ではなく、もう一つの再会の場所です。\n\n追悼ページでも、チャットボットでもなく、一つの仮想世界です。本物の地図の上に、あなたが育った街をもう一度つくり、旅立った家族を迎え入れます。痛みもなく、元気に暮らし、働き、陽を浴びて。いつでも会いに行き、話をして、花やお茶を届けることができます。\n\n場所があり、人がいて、時間が流れ、つながりがある——人はもういなくても、灯りは灯っていて、家はそこにあります。\n\n連絡先：X @guan5guan · メール guan5xue@gmail.com\n\n云端故里 · Home Beyond the Clouds"
         },
         ko: {
           htmlLang: "ko",
@@ -644,7 +769,82 @@
           copyFail: "복사가 되지 않았습니다. 위 문구를 길게 눌러 직접 복사해 주세요.",
           statusLine: "구름 위의 고향 · 준비 중, 첫 번째 동네부터 시작합니다",
           footName: "구름 위의 고향 · 꺼지지 않는 등불",
-          promo: "구름 위의 고향\n\n이곳은 이별의 장소가 아니라, 또 다른 만남의 장소입니다.\n\n추모 페이지도, 챗봇 하나도 아닌, 하나의 가상 세계입니다. 실제 지도 위에 당신이 자란 동네를 다시 짓고, 떠난 가족을 맞이합니다. 아프지 않고 건강하게 살고, 일하고, 햇살을 받으며. 언제든 찾아가 이야기를 나누고, 꽃 한 다발, 차 한 잔을 전할 수 있습니다.\n\n장소가 있고, 사람이 있고, 시간이 흐르고, 관계가 이어진다——사람은 떠나도, 불빛은 켜져 있고, 집은 그 자리에 있습니다.\n\n云端故里 · Home Beyond the Clouds"
+          promo: "구름 위의 고향\n\n이곳은 이별의 장소가 아니라, 또 다른 만남의 장소입니다.\n\n추모 페이지도, 챗봇 하나도 아닌, 하나의 가상 세계입니다. 실제 지도 위에 당신이 자란 동네를 다시 짓고, 떠난 가족을 맞이합니다. 아프지 않고 건강하게 살고, 일하고, 햇살을 받으며. 언제든 찾아가 이야기를 나누고, 꽃 한 다발, 차 한 잔을 전할 수 있습니다.\n\n장소가 있고, 사람이 있고, 시간이 흐르고, 관계가 이어진다——사람은 떠나도, 불빛은 켜져 있고, 집은 그 자리에 있습니다.\n\n연락처: X @guan5guan · 이메일 guan5xue@gmail.com\n\n云端故里 · Home Beyond the Clouds"
+        }
+      };
+
+      var EXTRA = {
+        zh: {
+          contactH: "想留一盏灯，先找到我",
+          contactSub: "云端故里还在筹备中。想第一时间知道进展，或者想把你的故事讲给我听，就从这里找到我。",
+          xRole: "X（原 Twitter）", xNote: "云端故里的进展和日常，我会先发在这里。关注我，或者直接私信留言都可以。",
+          xBtn: "打开我的 X 主页",
+          mailRole: "邮箱",
+          mailNote: "给我发邮件也可以，进展、想法，或者你的故事，都可以直接写信给我。",
+          mailBtn: "给我发邮件",
+          copyMailBtn: "复制邮箱", mailCopied: "已复制，打开邮箱粘贴就能写信给我。", mailCopyFail: "复制没成功，记下这个邮箱：guan5xue@gmail.com",
+          wallH: "留言墙", wallLive: "慢慢滚动中",
+          wallM1A: "云端故里", wallM1: "留言墙刚开张。你可以在下面写一句话，贴在这面墙上——写给故里，写给离开的人，也写给你自己。",
+          wallM2A: "云端故里", wallM2: "想让我真正看到你的留言，去 X 私信我，或者给我发邮件。这面墙上的字，是留给路过的人看的灯。",
+          namePh: "你的名字（可不填）", msgPh: "写一句话，留在这面墙上…",
+          postBtn: "贴到留言墙",
+          wallNote: "贴到墙上的留言只在你这次打开页面时看得见，刷新就会清空；想真正留给我看，请去 X 私信我，或发邮件到 guan5xue@gmail.com。",
+          anon: "一位访客", justNow: "刚刚", posted: "已经贴到留言墙上了。",
+          seeContact: "找到我 · 留言"
+        },
+        en: {
+          contactH: "Keep a light on — find me here",
+          contactSub: "Home Beyond the Clouds is still in preparation. To hear the news first, or to tell me your story, reach me here.",
+          xRole: "X (formerly Twitter)", xNote: "Progress and everyday notes about this world are posted here first. Follow me, or send a direct message.",
+          xBtn: "Open my X profile",
+          mailRole: "Email",
+          mailNote: "You can also write to me by email — news, ideas, or your own story, send it straight to my inbox.",
+          mailBtn: "Email me",
+          copyMailBtn: "Copy the email address", mailCopied: "Copied — paste it into your mail app to write to me.", mailCopyFail: "Copy didn't go through — the address is guan5xue@gmail.com",
+          wallH: "Message wall", wallLive: "Slowly scrolling",
+          wallM1A: "Home Beyond the Clouds", wallM1: "The message wall has just opened. Write a line below and pin it here — for this hometown, for someone who left, or for yourself.",
+          wallM2A: "Home Beyond the Clouds", wallM2: "If you want me to truly read your message, send it by DM on X or by email. The words on this wall are lamps for passers-by.",
+          namePh: "Your name (optional)", msgPh: "Write one line to leave on this wall…",
+          postBtn: "Pin it to the wall",
+          wallNote: "Messages pinned here are visible only during this visit — refreshing clears them. To truly reach me, DM me on X or email guan5xue@gmail.com.",
+          anon: "A visitor", justNow: "just now", posted: "Pinned to the message wall.",
+          seeContact: "Find me · Leave a message"
+        },
+        ja: {
+          contactH: "灯りを残したいなら、まず私を見つけて",
+          contactSub: "雲の上の故郷はまだ準備中です。進み具合をいち早く知りたい方も、あなたの物語を聞かせたい方も、ここから私を見つけてください。",
+          xRole: "X（旧 Twitter）", xNote: "この世界の進み具合や日々のことは、まずここに投稿します。フォローでも、DMでも大丈夫です。",
+          xBtn: "私の X を開く",
+          mailRole: "メール",
+          mailNote: "メールで連絡しても大丈夫です。進み具合の感想や、あなたの物語を、そのまま手紙のように送ってください。",
+          mailBtn: "メールを送る",
+          copyMailBtn: "メールアドレスをコピー", mailCopied: "コピーしました。メールアプリに貼ると手紙を書けます。", mailCopyFail: "コピーできませんでした。アドレスは guan5xue@gmail.com です",
+          wallH: "メッセージの壁", wallLive: "ゆっくり流れています",
+          wallM1A: "雲の上の故郷", wallM1: "メッセージの壁が開いたばかりです。下に一言書いて、この壁に貼ってください——故郷へ、旅立った人へ、そしてあなた自身へ。",
+          wallM2A: "雲の上の故郷", wallM2: "本当に私に読んでほしい言葉は、X の DM かメールで送ってください。この壁の言葉は、通りかかる人のための灯りです。",
+          namePh: "お名前（任意）", msgPh: "この壁に残す一言を書いてください…",
+          postBtn: "壁に貼る",
+          wallNote: "壁に貼った言葉は、この訪問の間だけ見えます。更新すると消えてしまいます。本当に届けたい方は X の DM か、guan5xue@gmail.com へメールを。",
+          anon: "ある訪問者", justNow: "たった今", posted: "壁に貼りました。",
+          seeContact: "私を見つける · メッセージ"
+        },
+        ko: {
+          contactH: "불빛 하나를 남기고 싶다면, 먼저 저를 찾으세요",
+          contactSub: "구름 위의 고향은 아직 준비 중입니다. 소식을 가장 먼저 듣고 싶거나, 당신의 이야기를 들려주고 싶다면, 여기서 저를 찾으세요.",
+          xRole: "X (구 Twitter)", xNote: "이 세계의 소식과 일상은 먼저 여기에 올립니다. 팔로우도, DM도 좋습니다.",
+          xBtn: "제 X 프로필 열기",
+          mailRole: "이메일",
+          mailNote: "이메일로 연락해도 좋습니다. 소식에 대한 생각이나 당신의 이야기를 편지처럼 바로 보내 주세요.",
+          mailBtn: "이메일 보내기",
+          copyMailBtn: "이메일 주소 복사", mailCopied: "복사되었습니다. 메일 앱에 붙여 넣으면 편지를 쓸 수 있습니다.", mailCopyFail: "복사가 되지 않았습니다. 주소는 guan5xue@gmail.com입니다",
+          wallH: "메시지 벽", wallLive: "천천히 흐르는 중",
+          wallM1A: "구름 위의 고향", wallM1: "메시지 벽이 막 열렸습니다. 아래에 한 줄을 적어 이 벽에 붙여 보세요——고향을 위해, 떠난 사람을 위해, 그리고 당신 자신을 위해.",
+          wallM2A: "구름 위의 고향", wallM2: "제가 정말로 읽기를 바라는 말은 X DM이나 이메일로 보내 주세요. 이 벽의 글은 지나가는 사람을 위한 불빛입니다.",
+          namePh: "이름 (선택)", msgPh: "이 벽에 남길 한 줄을 적어 주세요…",
+          postBtn: "벽에 붙이기",
+          wallNote: "벽에 붙인 메시지는 이번 방문 동안만 보입니다. 새로고침하면 사라집니다. 정말 전하고 싶다면 X DM이나 guan5xue@gmail.com으로 이메일을 보내 주세요.",
+          anon: "한 방문자", justNow: "방금", posted: "메시지 벽에 붙였습니다.",
+          seeContact: "저 찾기 · 메시지 남기기"
         }
       };
 
@@ -664,7 +864,20 @@
         for (var i = 0; i < nodes.length; i++) {
           var key = nodes[i].getAttribute("data-i18n");
           if (t[key] !== undefined) nodes[i].innerHTML = t[key];
+          else if (EXTRA[lang] && EXTRA[lang][key] !== undefined) nodes[i].innerHTML = EXTRA[lang][key];
         }
+        var phNodes = document.querySelectorAll("[data-i18n-ph]");
+        for (var p = 0; p < phNodes.length; p++) {
+          var pk = phNodes[p].getAttribute("data-i18n-ph");
+          if (EXTRA[lang] && EXTRA[lang][pk] !== undefined) {
+            phNodes[p].setAttribute("placeholder", EXTRA[lang][pk]);
+            phNodes[p].setAttribute("aria-label", EXTRA[lang][pk]);
+          }
+        }
+        var mailToastEl = document.getElementById("mailToast");
+        if (mailToastEl) mailToastEl.textContent = "";
+        var wallToastEl = document.getElementById("wallToast");
+        if (wallToastEl) wallToastEl.textContent = "";
         var img = document.querySelector(".hero-img img");
         if (img) img.setAttribute("alt", t.heroAlt);
         document.getElementById("promoText").textContent = t.promo;
@@ -719,6 +932,77 @@
           done(ok);
         }
       });
+
+      /* copy email address */
+      document.getElementById("copyMailBtn").addEventListener("click", function () {
+        var ex = EXTRA[currentLang];
+        var toast = document.getElementById("mailToast");
+        function done(ok) { toast.textContent = ok ? ex.mailCopied : ex.mailCopyFail; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("guan5xue@gmail.com").then(function () { done(true); }, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = "guan5xue@gmail.com";
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          done(ok);
+        }
+      });
+
+      /* message wall: pin a message for this visit */
+      var wallScroll = document.getElementById("wallScroll");
+      document.getElementById("msgForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ex = EXTRA[currentLang];
+        var nameEl = document.getElementById("msgName");
+        var textEl = document.getElementById("msgText");
+        var text = textEl.value.trim();
+        if (!text) { textEl.focus(); return; }
+        var name = nameEl.value.trim() || ex.anon;
+        var msg = document.createElement("div");
+        msg.className = "wall-msg mine";
+        var meta = document.createElement("div");
+        meta.className = "meta";
+        var b = document.createElement("b");
+        b.textContent = name;
+        var when = document.createElement("span");
+        when.textContent = ex.justNow;
+        meta.appendChild(b); meta.appendChild(when);
+        var p = document.createElement("p");
+        p.textContent = text;
+        msg.appendChild(meta); msg.appendChild(p);
+        wallScroll.appendChild(msg);
+        while (wallScroll.children.length > 30) wallScroll.removeChild(wallScroll.firstElementChild);
+        textEl.value = "";
+        document.getElementById("wallToast").textContent = ex.posted;
+        wallScroll.scrollTop = wallScroll.scrollHeight;
+      });
+
+      /* message wall: gentle auto-scroll, pauses on hover / touch / focus */
+      (function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        var hoverPause = false, loopHoldUntil = 0;
+        wallScroll.addEventListener("pointerenter", function () { hoverPause = true; });
+        wallScroll.addEventListener("pointerleave", function () { hoverPause = false; });
+        wallScroll.addEventListener("focusin", function () { hoverPause = true; });
+        wallScroll.addEventListener("focusout", function () { hoverPause = false; });
+        wallScroll.addEventListener("touchstart", function () { loopHoldUntil = Date.now() + 4000; }, { passive: true });
+        setInterval(function () {
+          if (hoverPause || document.hidden || Date.now() < loopHoldUntil) return;
+          if (wallScroll.scrollHeight <= wallScroll.clientHeight + 4) return;
+          wallScroll.scrollTop += 0.6;
+          if (wallScroll.scrollTop + wallScroll.clientHeight >= wallScroll.scrollHeight - 2) {
+            loopHoldUntil = Date.now() + 2600;
+            setTimeout(function () { wallScroll.scrollTop = 0; }, 2600);
+          }
+        }, 40);
+      })();
 
       applyLang("zh");
     </script>
