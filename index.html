@@ -289,8 +289,19 @@
       footer .fname{font-family:"Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:17px;color:var(--ink-strong);letter-spacing:.14em}
 
       /* ---------- background music toggle ---------- */
-      .music-toggle{
+      .music-dock{
         position:fixed;right:20px;bottom:20px;z-index:60;
+        display:flex;flex-direction:column;align-items:flex-end;gap:7px;
+        max-width:min(350px,calc(100vw - 28px));
+      }
+      .music-caption{
+        margin:0;font-size:13px;line-height:1.7;color:var(--muted);
+        text-align:right;letter-spacing:.04em;
+        text-shadow:0 1px 8px var(--bg),0 0 3px var(--bg);
+      }
+      .music-credit{margin:0;font-size:11px;line-height:1.5;color:var(--muted);text-align:right}
+      .music-credit a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+      .music-toggle{
         display:inline-flex;align-items:center;gap:9px;
         padding:10px 18px 10px 14px;border-radius:999px;cursor:pointer;
         background:var(--surface);color:var(--ink-strong);
@@ -310,7 +321,7 @@
       .music-toggle.is-playing .bars i:nth-child(3){animation-delay:.44s}
       @keyframes musicBar{0%,100%{height:5px}50%{height:13px}}
       @media (prefers-reduced-motion: reduce){ .music-toggle.is-playing .bars i{animation:none;height:9px} }
-      @media (max-width:600px){ .music-toggle{right:14px;bottom:14px;padding:9px 15px 9px 12px;font-size:13.5px} }
+      @media (max-width:600px){ .music-dock{right:14px;bottom:14px} .music-toggle{padding:9px 15px 9px 12px;font-size:13.5px} .music-caption{font-size:12.5px} }
     </style>
   </head>
   <body>
@@ -549,11 +560,19 @@
       <div>Home Beyond the Clouds · 雲の上の故郷 · 구름 위의 고향</div>
     </footer>
 
-    <button type="button" class="music-toggle" id="musicBtn" aria-pressed="false" aria-label="播放背景音乐">
-      <span class="note" aria-hidden="true">♪</span>
-      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span id="musicLabel">听一会儿</span>
-    </button>
+    <div class="music-dock">
+      <p class="music-caption serif" id="musicCaption">有些人离开了时间，却从未离开记忆。舒曼的《梦幻曲》。</p>
+      <button type="button" class="music-toggle" id="musicBtn" aria-pressed="false" aria-label="播放舒曼《梦幻曲》">
+        <span class="note" aria-hidden="true">♪</span>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="musicLabel">听一会儿</span>
+      </button>
+      <p class="music-credit"><span id="musicCredit">音乐来源</span> <a href="https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg" target="_blank" rel="noopener noreferrer">Musopen · Wikimedia Commons</a></p>
+      <audio id="bgm" preload="none" loop>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg.mp3" type="audio/mpeg" />
+        <source src="https://upload.wikimedia.org/wikipedia/commons/0/06/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg" type="audio/ogg" />
+      </audio>
+    </div>
 
     <script>
       var I18N = {
@@ -969,23 +988,23 @@
         });
       })();
 
-      /* ---------- background music: WebAudio ambient loop (no external file) ---------- */
+      /* ---------- background music: Schumann, Träumerei (Musopen, public domain) ---------- */
       var MUSIC_TEXT = {
-        zh: { play: "听一会儿", pause: "暂停", ariaPlay: "播放背景音乐", ariaPause: "暂停背景音乐" },
-        en: { play: "Listen a while", pause: "Pause", ariaPlay: "Play background music", ariaPause: "Pause background music" },
-        ja: { play: "少し聴く", pause: "一時停止", ariaPlay: "BGMを再生", ariaPause: "BGMを一時停止" },
-        ko: { play: "잠시 듣기", pause: "일시정지", ariaPlay: "배경 음악 재생", ariaPause: "배경 음악 일시정지" }
+        zh: { play: "听一会儿", pause: "暂停", ariaPlay: "播放舒曼《梦幻曲》", ariaPause: "暂停舒曼《梦幻曲》",
+              caption: "有些人离开了时间，却从未离开记忆。舒曼的《梦幻曲》。",
+              credit: "音乐来源" },
+        en: { play: "Listen a while", pause: "Pause", ariaPlay: "Play Schumann's Träumerei", ariaPause: "Pause Schumann's Träumerei",
+              caption: "Some have left time behind, yet never left our memory. Schumann's Träumerei.",
+              credit: "Music source" },
+        ja: { play: "少し聴く", pause: "一時停止", ariaPlay: "シューマン『トロイメライ』を再生", ariaPause: "シューマン『トロイメライ』を一時停止",
+              caption: "時を離れても、記憶の中では決して離れない人たちがいます。シューマンの『トロイメライ』。",
+              credit: "音楽の出典" },
+        ko: { play: "잠시 듣기", pause: "일시정지", ariaPlay: "슈만 《트로이메라이》 재생", ariaPause: "슈만 《트로이메라이》 일시정지",
+              caption: "시간을 떠났지만 기억 속에서는 결코 떠나지 않는 사람들이 있습니다. 슈만의 《트로이메라이》.",
+              credit: "음악 출처" }
       };
-      // C - G - Am - F : root, third, fifth, octave for a slow arpeggio
-      var CHORDS = [
-        [261.63, 329.63, 392.00, 523.25],  // C
-        [196.00, 246.94, 293.66, 392.00],  // G
-        [220.00, 261.63, 329.63, 440.00],  // Am
-        [174.61, 220.00, 261.63, 349.23]   // F
-      ];
-      var CHORD_DUR = 4.8; // seconds per chord
-      var audioCtx = null, masterGain = null, musicTimer = null;
-      var isPlaying = false, chordIndex = 0, nextChordTime = 0;
+      var bgm = document.getElementById("bgm");
+      var isPlaying = false;
 
       function updateMusicLabel() {
         var mt = MUSIC_TEXT[currentLang] || MUSIC_TEXT.zh;
@@ -996,81 +1015,71 @@
         btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
         btn.setAttribute("aria-label", isPlaying ? mt.ariaPause : mt.ariaPlay);
         if (isPlaying) btn.classList.add("is-playing"); else btn.classList.remove("is-playing");
+        var cap = document.getElementById("musicCaption");
+        if (cap) cap.textContent = mt.caption;
+        var cred = document.getElementById("musicCredit");
+        if (cred) cred.textContent = mt.credit;
       }
 
-      function ensureAudio() {
-        if (audioCtx) return;
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0;
-        var filter = audioCtx.createBiquadFilter();
-        filter.type = "lowpass"; filter.frequency.value = 1400; filter.Q.value = 0.4;
-        masterGain.connect(filter); filter.connect(audioCtx.destination);
-      }
+      /* Playback: fixed volume 25%, fade in on play, fade out on pause,
+         and a gentle fade across the loop seam so it never cuts abruptly. */
+      var TARGET_VOL = 0.25;
+      var FADE_IN_S = 2.6, FADE_OUT_S = 1.4, SEAM_S = 2.6;
+      var fadeTimer = null, fadeLevel = 0;   // 0..1 master fade multiplier
+      var fadeMode = "idle";                 // idle | in | playing | out
+      var lastPlayTime = 0, hasLooped = false;
 
-      function playTone(freq, start, dur, vol, type) {
-        var osc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
-        osc.type = type || "sine"; osc.frequency.value = freq;
-        g.gain.setValueAtTime(0.0001, start);
-        g.gain.exponentialRampToValueAtTime(vol, start + 0.35);
-        g.gain.setValueAtTime(vol, start + Math.max(0.35, dur - 0.9));
-        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        osc.connect(g); g.connect(masterGain);
-        osc.start(start); osc.stop(start + dur + 0.05);
-      }
-
-      function scheduleChord(idx, start) {
-        var chord = CHORDS[idx % CHORDS.length];
-        // soft pad: root + fifth, held for the whole chord
-        playTone(chord[0] / 2, start, CHORD_DUR + 0.4, 0.035, "triangle");
-        playTone(chord[2] / 2, start, CHORD_DUR + 0.4, 0.022, "sine");
-        // slow arpeggio up, then a gentle fall
-        var pattern = [0, 1, 2, 3, 2, 1];
-        for (var i = 0; i < pattern.length; i++) {
-          playTone(chord[pattern[i]], start + i * 0.72, 1.9, 0.055, "sine");
-          // faint harmonic shimmer an octave up on the top note
-          if (pattern[i] === 3) playTone(chord[3] * 2, start + i * 0.72, 1.4, 0.012, "sine");
+      function applyVolume() {
+        if (!bgm) return;
+        var seam = 1;
+        if ((fadeMode === "playing" || fadeMode === "in") && bgm.duration && isFinite(bgm.duration)) {
+          var rem = bgm.duration - bgm.currentTime;
+          if (rem < SEAM_S) seam = Math.max(0, rem / SEAM_S);
+          else if (hasLooped && bgm.currentTime < SEAM_S) seam = Math.max(0, bgm.currentTime / SEAM_S);
         }
+        bgm.volume = Math.max(0, Math.min(1, TARGET_VOL * fadeLevel * seam));
       }
 
-      function schedulerTick() {
-        if (!isPlaying || !audioCtx) return;
-        while (nextChordTime < audioCtx.currentTime + CHORD_DUR * 1.5) {
-          scheduleChord(chordIndex, Math.max(nextChordTime, audioCtx.currentTime + 0.06));
-          chordIndex++; nextChordTime += CHORD_DUR;
+      function fadeTick() {
+        if (!bgm) return;
+        if (fadeMode === "in") {
+          fadeLevel = Math.min(1, fadeLevel + 0.05 / FADE_IN_S);
+          if (fadeLevel >= 1) fadeMode = "playing";
+        } else if (fadeMode === "out") {
+          fadeLevel = Math.max(0, fadeLevel - 0.05 / FADE_OUT_S);
+          if (fadeLevel <= 0) {
+            bgm.pause();
+            fadeMode = "idle";
+            if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+          }
         }
+        if (bgm.currentTime < lastPlayTime - 1) hasLooped = true; // loop wrapped
+        lastPlayTime = bgm.currentTime;
+        applyVolume();
+      }
+
+      function startFadeTimer() {
+        if (!fadeTimer) fadeTimer = setInterval(fadeTick, 50);
       }
 
       function startMusic() {
-        ensureAudio();
-        if (!audioCtx) return;
-        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (!bgm) return;
         isPlaying = true;
-        chordIndex = 0; nextChordTime = audioCtx.currentTime + 0.08;
-        var now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-        masterGain.gain.linearRampToValueAtTime(0.16, now + 2.2); // slow fade-in, kept low
-        schedulerTick();
-        if (musicTimer) clearInterval(musicTimer);
-        musicTimer = setInterval(schedulerTick, 900);
+        fadeMode = "in";
+        applyVolume();
+        var p = bgm.play();
+        if (p && p.catch) p.catch(function () {
+          isPlaying = false; fadeMode = "idle"; fadeLevel = 0;
+          updateMusicLabel();
+        });
+        startFadeTimer();
         updateMusicLabel();
       }
 
       function stopMusic() {
         isPlaying = false;
-        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-        if (audioCtx && masterGain) {
-          var now = audioCtx.currentTime;
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-          masterGain.gain.linearRampToValueAtTime(0.0001, now + 1.1); // fade-out
-          var ctx = audioCtx;
-          setTimeout(function () { if (!isPlaying && ctx.state === "running") ctx.suspend(); }, 1250);
-        }
+        fadeMode = "out";   // fadeTick lowers the volume, then pauses
+        startFadeTimer();
         updateMusicLabel();
       }
 
