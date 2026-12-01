@@ -1174,12 +1174,22 @@ function update(){const l=lang(),t=text[l];section.lang=document.documentElement
 f.querySelectorAll('[data-form-label]').forEach(x=>x.textContent=labels[l][Number(x.dataset.formLabel)]);
 const ph=['#country-manual','#city-manual','[name=homeland_name]','[name=relationship]'];ph.forEach((x,i)=>f.querySelector(x).placeholder=t[16+i]);
 f.querySelectorAll('select option').forEach(o=>{if(o.value==='manual')o.textContent=t[10];else if(!o.value){const id=o.parentElement.id;o.textContent=id==='apply-country'?t[9]:id==='apply-province'?t[14]:t[11];}});
-if(active!==l){active=l;status.textContent=t[15];window.dispatchEvent(new Event('homeland-language'));}}
+if(active!==l){
+const country=document.getElementById('apply-country'),selected=country.value;
+const displayNames=new Intl.DisplayNames([l==='zh'?'zh-CN':l],{type:'region'});
+const all=Array.from(country.options),placeholder=all.find(o=>o.value===''),manual=all.find(o=>o.value==='manual');
+const regions=all.filter(o=>o.value&&o.value!=='manual');
+regions.forEach(o=>{o.textContent=displayNames.of(o.value)||o.value;});
+regions.sort((a,b)=>a.textContent.localeCompare(b.textContent,l));
+country.replaceChildren(...[placeholder,...regions,manual].filter(Boolean));
+country.value=selected;
+active=l;status.textContent=t[15];window.dispatchEvent(new Event('homeland-language'));}}
 new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(()=>{const t=text[lang()];if(status.textContent!==t[15])status.textContent=t[15];}).observe(status,{childList:true});
 new MutationObserver(update).observe(document.getElementById('apply-city'),{childList:true});
 update();})();</script></body>
 </html>
+
 
 
 
