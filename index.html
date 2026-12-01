@@ -287,6 +287,30 @@
 
       footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2.1}
       footer .fname{font-family:"Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:17px;color:var(--ink-strong);letter-spacing:.14em}
+
+      /* ---------- background music toggle ---------- */
+      .music-toggle{
+        position:fixed;right:20px;bottom:20px;z-index:60;
+        display:inline-flex;align-items:center;gap:9px;
+        padding:10px 18px 10px 14px;border-radius:999px;cursor:pointer;
+        background:var(--surface);color:var(--ink-strong);
+        border:1px solid var(--line);
+        box-shadow:0 10px 28px rgba(16,28,48,.22);
+        font:inherit;font-size:14.5px;font-weight:500;line-height:1.2;min-height:44px;
+      }
+      .music-toggle:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+      .music-toggle .note{font-size:17px;line-height:1;color:var(--lamp)}
+      .music-toggle .bars{display:none;align-items:flex-end;gap:2.5px;height:14px}
+      .music-toggle .bars i{display:block;width:3px;background:var(--lamp);border-radius:2px;height:6px}
+      .music-toggle.is-playing{background:var(--ink-strong);color:var(--bg);border-color:var(--ink-strong)}
+      .music-toggle.is-playing .note{color:var(--lamp)}
+      .music-toggle.is-playing .bars{display:inline-flex}
+      .music-toggle.is-playing .bars i{animation:musicBar 1.1s ease-in-out infinite}
+      .music-toggle.is-playing .bars i:nth-child(2){animation-delay:.22s}
+      .music-toggle.is-playing .bars i:nth-child(3){animation-delay:.44s}
+      @keyframes musicBar{0%,100%{height:5px}50%{height:13px}}
+      @media (prefers-reduced-motion: reduce){ .music-toggle.is-playing .bars i{animation:none;height:9px} }
+      @media (max-width:600px){ .music-toggle{right:14px;bottom:14px;padding:9px 15px 9px 12px;font-size:13.5px} }
     </style>
   </head>
   <body>
@@ -524,6 +548,12 @@
       <div class="fname" data-i18n="footName">云端故里 · 灯火长明</div>
       <div>Home Beyond the Clouds · 雲の上の故郷 · 구름 위의 고향</div>
     </footer>
+
+    <button type="button" class="music-toggle" id="musicBtn" aria-pressed="false" aria-label="播放背景音乐">
+      <span class="note" aria-hidden="true">♪</span>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="musicLabel">听一会儿</span>
+    </button>
 
     <script>
       var I18N = {
@@ -848,6 +878,7 @@
         for (var j = 0; j < btns.length; j++) {
           btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === lang ? "true" : "false");
         }
+        if (typeof updateMusicLabel === "function") updateMusicLabel();
         applyDay(currentDay);
       }
 
@@ -938,7 +969,117 @@
         });
       })();
 
+      /* ---------- background music: WebAudio ambient loop (no external file) ---------- */
+      var MUSIC_TEXT = {
+        zh: { play: "听一会儿", pause: "暂停", ariaPlay: "播放背景音乐", ariaPause: "暂停背景音乐" },
+        en: { play: "Listen a while", pause: "Pause", ariaPlay: "Play background music", ariaPause: "Pause background music" },
+        ja: { play: "少し聴く", pause: "一時停止", ariaPlay: "BGMを再生", ariaPause: "BGMを一時停止" },
+        ko: { play: "잠시 듣기", pause: "일시정지", ariaPlay: "배경 음악 재생", ariaPause: "배경 음악 일시정지" }
+      };
+      // C - G - Am - F : root, third, fifth, octave for a slow arpeggio
+      var CHORDS = [
+        [261.63, 329.63, 392.00, 523.25],  // C
+        [196.00, 246.94, 293.66, 392.00],  // G
+        [220.00, 261.63, 329.63, 440.00],  // Am
+        [174.61, 220.00, 261.63, 349.23]   // F
+      ];
+      var CHORD_DUR = 4.8; // seconds per chord
+      var audioCtx = null, masterGain = null, musicTimer = null;
+      var isPlaying = false, chordIndex = 0, nextChordTime = 0;
+
+      function updateMusicLabel() {
+        var mt = MUSIC_TEXT[currentLang] || MUSIC_TEXT.zh;
+        var btn = document.getElementById("musicBtn");
+        var label = document.getElementById("musicLabel");
+        if (!btn || !label) return;
+        label.textContent = isPlaying ? mt.pause : mt.play;
+        btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+        btn.setAttribute("aria-label", isPlaying ? mt.ariaPause : mt.ariaPlay);
+        if (isPlaying) btn.classList.add("is-playing"); else btn.classList.remove("is-playing");
+      }
+
+      function ensureAudio() {
+        if (audioCtx) return;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass"; filter.frequency.value = 1400; filter.Q.value = 0.4;
+        masterGain.connect(filter); filter.connect(audioCtx.destination);
+      }
+
+      function playTone(freq, start, dur, vol, type) {
+        var osc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        osc.type = type || "sine"; osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.exponentialRampToValueAtTime(vol, start + 0.35);
+        g.gain.setValueAtTime(vol, start + Math.max(0.35, dur - 0.9));
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(start); osc.stop(start + dur + 0.05);
+      }
+
+      function scheduleChord(idx, start) {
+        var chord = CHORDS[idx % CHORDS.length];
+        // soft pad: root + fifth, held for the whole chord
+        playTone(chord[0] / 2, start, CHORD_DUR + 0.4, 0.035, "triangle");
+        playTone(chord[2] / 2, start, CHORD_DUR + 0.4, 0.022, "sine");
+        // slow arpeggio up, then a gentle fall
+        var pattern = [0, 1, 2, 3, 2, 1];
+        for (var i = 0; i < pattern.length; i++) {
+          playTone(chord[pattern[i]], start + i * 0.72, 1.9, 0.055, "sine");
+          // faint harmonic shimmer an octave up on the top note
+          if (pattern[i] === 3) playTone(chord[3] * 2, start + i * 0.72, 1.4, 0.012, "sine");
+        }
+      }
+
+      function schedulerTick() {
+        if (!isPlaying || !audioCtx) return;
+        while (nextChordTime < audioCtx.currentTime + CHORD_DUR * 1.5) {
+          scheduleChord(chordIndex, Math.max(nextChordTime, audioCtx.currentTime + 0.06));
+          chordIndex++; nextChordTime += CHORD_DUR;
+        }
+      }
+
+      function startMusic() {
+        ensureAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isPlaying = true;
+        chordIndex = 0; nextChordTime = audioCtx.currentTime + 0.08;
+        var now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(0.16, now + 2.2); // slow fade-in, kept low
+        schedulerTick();
+        if (musicTimer) clearInterval(musicTimer);
+        musicTimer = setInterval(schedulerTick, 900);
+        updateMusicLabel();
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (audioCtx && masterGain) {
+          var now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0.0001, now + 1.1); // fade-out
+          var ctx = audioCtx;
+          setTimeout(function () { if (!isPlaying && ctx.state === "running") ctx.suspend(); }, 1250);
+        }
+        updateMusicLabel();
+      }
+
+      document.getElementById("musicBtn").addEventListener("click", function () {
+        if (isPlaying) stopMusic(); else startMusic();
+      });
+
       applyLang("zh");
+      updateMusicLabel();
     </script>
   </body>
 </html>
