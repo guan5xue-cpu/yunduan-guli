@@ -323,7 +323,15 @@
       @media (prefers-reduced-motion: reduce){ .music-toggle.is-playing .bars i{animation:none;height:9px} }
       @media (max-width:600px){ .music-dock{right:14px;bottom:14px} .music-toggle{padding:9px 15px 9px 12px;font-size:13.5px} .music-caption{font-size:12.5px} }
     </style>
-  </head>
+  <style>
+#homeland-form label{display:block;font-size:1rem;margin-bottom:1rem}
+#homeland-form input:not([type=checkbox]),#homeland-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:.5rem;padding:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.apply-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}
+#homeland-form .apply-check{display:flex;gap:.65rem;align-items:flex-start}
+.apply-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#homeland-form button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.apply-grid{grid-template-columns:1fr}}
+</style></head>
   <body>
     <div class="langbar">
       <div class="wrap langbar-in">
@@ -478,6 +486,23 @@
         </div>
       </section>
 
+<section id="apply" aria-labelledby="apply-h" lang="zh-CN">
+<div class="sec-head"><h2 id="apply-h">一起共建云端故里</h2><p>留下你想建起的故里。登记后由关关查看，当前不会自动公开。</p></div>
+<form id="homeland-form" class="contact-card">
+<div class="apply-grid">
+<label>国家或地区 *<input name="country" required maxlength="100" autocomplete="country-name"></label>
+<label>城市 *<input name="city" required maxlength="100" autocomplete="address-level2"></label>
+<label>故里名称 *<input name="homeland_name" required maxlength="160" placeholder="为故里起一个名字"></label>
+<label>你与故里的关系（选填）<input name="relationship" maxlength="160"></label>
+<label>邮箱（选填）<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+</div>
+<label>想讲的故事（选填）<textarea name="story" maxlength="4000" rows="5"></textarea></label>
+<div class="apply-trap" aria-hidden="true"><label>网站<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="apply-check"><input type="checkbox" name="allow_public">我同意审核后公开故里名称与故事（不含邮箱）</label>
+<label class="apply-check"><input type="checkbox" name="allow_map">我同意审核后在地图上展示城市与故里名称</label>
+<p>两项授权均可不选。邮箱仅用于联系；请勿填写详细住址、证件号码等敏感信息。希望修改或撤回登记，可联系 guan5xue@gmail.com。</p>
+<button class="btn btn-lamp" type="submit">提交共建登记</button><p id="apply-result" role="status" aria-live="polite"></p>
+</form></section>
       <!-- contact + message wall -->
       <section aria-labelledby="contact-h" id="contact">
         <div class="sec-head">
@@ -1090,5 +1115,16 @@
       applyLang("zh");
       updateMusicLabel();
     </script>
-  </body>
+  <script>
+(()=>{const f=document.getElementById('homeland-form'),r=document.getElementById('apply-result'),button=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled||!f.reportValidity())return;
+const d=new FormData(f),body={};for(const k of ['country','city','homeland_name','relationship','story','email','website'])body[k]=String(d.get(k)||'').trim();
+body.allow_public=d.has('allow_public');body.allow_map=d.has('allow_map');
+button.disabled=true;r.textContent='正在保存，请稍候…';
+try{const res=await fetch('https://qpayanxaokqqinfxrfoy.supabase.co/functions/v1/homeland-apply',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_ozOmBSIk5x9PITJ4W0dMQg_0wHVoeMN'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+const data=await res.json();if(!res.ok||data.ok!==true)throw new Error(data.error||'暂时无法提交，请稍后重试');
+f.reset();r.textContent='登记已收到，正在等待审核。谢谢你为故里留下一盏灯。';
+}catch(err){r.textContent=err.name==='TimeoutError'?'等待时间较长，请先联系关关确认是否收到，避免重复提交。':err.message||'网络连接失败，请稍后重试。';}finally{button.disabled=false;}
+});})();</script></body>
 </html>
+
