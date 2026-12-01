@@ -278,34 +278,12 @@
       .wall-live .pulse{width:8px;height:8px;border-radius:50%;background:var(--lamp);animation:pulse 2.2s ease-in-out infinite}
       @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
       @media (prefers-reduced-motion: reduce){ .wall-live .pulse{animation:none} }
-      .wall-scroll{
-        margin-top:18px;height:216px;overflow-y:auto;overscroll-behavior:contain;
-        display:flex;flex-direction:column;gap:10px;padding:4px 6px 4px 2px;
-        scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;
-        -webkit-mask-image:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
-        mask-image:linear-gradient(180deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
-      }
-      .wall-scroll:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
-      .wall-msg{
-        background:var(--night-2);border:1px solid rgba(255,255,255,.1);
-        border-radius:12px;padding:14px 18px;flex:none;
-      }
-      .wall-msg .meta{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--night-muted)}
-      .wall-msg .meta b{color:var(--lamp);font-weight:700;font-size:14px}
-      .wall-msg p{margin:4px 0 0;font-size:15.5px;line-height:1.8;color:var(--night-ink)}
-      .wall-msg.mine{border-color:var(--lamp)}
-      .msg-form{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-      .msg-form input,.msg-form textarea{
-        font:inherit;font-size:15px;color:var(--night-ink);
-        background:var(--night-2);border:1px solid rgba(255,255,255,.18);
-        border-radius:10px;padding:10px 14px;min-height:44px;
-      }
-      .msg-form input{flex:0 1 180px}
-      .msg-form textarea{flex:1 1 260px;resize:vertical;line-height:1.6}
-      .msg-form input::placeholder,.msg-form textarea::placeholder{color:var(--night-muted)}
-      .msg-form input:focus,.msg-form textarea:focus{outline:2px solid var(--lamp);outline-offset:1px}
-      .wall-note{margin:14px 0 0;font-size:13.5px;color:var(--night-muted);line-height:1.8}
-      .wall-toast{margin-top:8px;font-size:14px;color:var(--lamp);min-height:1.5em}
+      .wall-intro{margin:14px 0 0;font-size:15.5px;line-height:1.85;color:var(--night-ink);max-width:640px}
+      .wall-intro b{color:var(--lamp);font-weight:700}
+      .giscus{margin-top:20px;min-height:180px}
+      .giscus-frame{width:100%;border:0;color-scheme:light dark}
+      .wall-note{margin:16px 0 0;font-size:13.5px;color:var(--night-muted);line-height:1.8;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+      .wall-note a{color:var(--lamp)}
 
       footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2.1}
       footer .fname{font-family:"Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:17px;color:var(--ink-strong);letter-spacing:.14em}
@@ -501,25 +479,27 @@
         <div class="wall">
           <div class="wall-head">
             <h3 data-i18n="wallH">留言墙</h3>
-            <span class="wall-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="wallLive">慢慢滚动中</span></span>
+            <span class="wall-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="wallLive">网站内留言 · 已接通</span></span>
           </div>
-          <div class="wall-scroll" id="wallScroll" tabindex="0" aria-label="留言墙">
-            <div class="wall-msg">
-              <div class="meta"><b data-i18n="wallM1A">云端故里</b></div>
-              <p data-i18n="wallM1">留言墙刚开张。你可以在下面写一句话，贴在这面墙上——写给故里，写给离开的人，也写给你自己。</p>
-            </div>
-            <div class="wall-msg">
-              <div class="meta"><b data-i18n="wallM2A">云端故里</b></div>
-              <p data-i18n="wallM2">想让我真正看到你的留言，去 X 私信我，或者给我发邮件。这面墙上的字，是留给路过的人看的灯。</p>
-            </div>
-          </div>
-          <form class="msg-form" id="msgForm">
-            <input type="text" id="msgName" maxlength="16" autocomplete="off" data-i18n-ph="namePh" placeholder="你的名字（可不填）" aria-label="你的名字（可不填）" />
-            <textarea id="msgText" rows="2" maxlength="120" required data-i18n-ph="msgPh" placeholder="写一句话，留在这面墙上…" aria-label="写一句话，留在这面墙上"></textarea>
-            <button type="submit" class="btn btn-lamp" data-i18n="postBtn">贴到留言墙</button>
-          </form>
-          <div class="wall-toast" id="wallToast" role="status" aria-live="polite"></div>
-          <p class="wall-note" data-i18n="wallNote">贴到墙上的留言只在你这次打开页面时看得见，刷新就会清空；想真正留给我看，请去 X 私信我，或发邮件到 guan5xue@gmail.com。</p>
+          <p class="wall-intro" data-i18n="wallIntro">就在这里留言。用 <b>GitHub 账号</b>登录后就能写，写完会显示在这面墙上，别人打开页面也能看到——写给故里，写给离开的人，也写给你自己。</p>
+          <div class="giscus"></div>
+          <script src="https://giscus.app/client.js"
+            data-repo="guan5xue-cpu/yundian-guli"
+            data-repo-id="R_kgDOWCa6Tw"
+            data-category="General"
+            data-category-id="DIC_kwDOWCa6T84DMYDU"
+            data-mapping="specific"
+            data-term="云端故里留言墙"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="zh-CN"
+            crossorigin="anonymous"
+            async>
+          </script>
+          <p class="wall-note" data-i18n="wallNote">留言保存在 GitHub 仓库的 Discussions 里，不会因为刷新而消失。没有 GitHub 账号也可以先去 X 私信我，或发邮件到 guan5xue@gmail.com。</p>
         </div>
       </section>
 
@@ -783,13 +763,9 @@
           mailNote: "给我发邮件也可以，进展、想法，或者你的故事，都可以直接写信给我。",
           mailBtn: "给我发邮件",
           copyMailBtn: "复制邮箱", mailCopied: "已复制，打开邮箱粘贴就能写信给我。", mailCopyFail: "复制没成功，记下这个邮箱：guan5xue@gmail.com",
-          wallH: "留言墙", wallLive: "慢慢滚动中",
-          wallM1A: "云端故里", wallM1: "留言墙刚开张。你可以在下面写一句话，贴在这面墙上——写给故里，写给离开的人，也写给你自己。",
-          wallM2A: "云端故里", wallM2: "想让我真正看到你的留言，去 X 私信我，或者给我发邮件。这面墙上的字，是留给路过的人看的灯。",
-          namePh: "你的名字（可不填）", msgPh: "写一句话，留在这面墙上…",
-          postBtn: "贴到留言墙",
-          wallNote: "贴到墙上的留言只在你这次打开页面时看得见，刷新就会清空；想真正留给我看，请去 X 私信我，或发邮件到 guan5xue@gmail.com。",
-          anon: "一位访客", justNow: "刚刚", posted: "已经贴到留言墙上了。",
+          wallH: "留言墙", wallLive: "网站内留言 · 已接通",
+          wallIntro: "就在这里留言。用 <b>GitHub 账号</b>登录后就能写，写完会显示在这面墙上，别人打开页面也能看到——写给故里，写给离开的人，也写给你自己。",
+          wallNote: "留言保存在 GitHub 仓库的 Discussions 里，不会因为刷新而消失。没有 GitHub 账号也可以先去 X 私信我，或发邮件到 guan5xue@gmail.com。",
           seeContact: "找到我 · 留言"
         },
         en: {
@@ -801,13 +777,9 @@
           mailNote: "You can also write to me by email — news, ideas, or your own story, send it straight to my inbox.",
           mailBtn: "Email me",
           copyMailBtn: "Copy the email address", mailCopied: "Copied — paste it into your mail app to write to me.", mailCopyFail: "Copy didn't go through — the address is guan5xue@gmail.com",
-          wallH: "Message wall", wallLive: "Slowly scrolling",
-          wallM1A: "Home Beyond the Clouds", wallM1: "The message wall has just opened. Write a line below and pin it here — for this hometown, for someone who left, or for yourself.",
-          wallM2A: "Home Beyond the Clouds", wallM2: "If you want me to truly read your message, send it by DM on X or by email. The words on this wall are lamps for passers-by.",
-          namePh: "Your name (optional)", msgPh: "Write one line to leave on this wall…",
-          postBtn: "Pin it to the wall",
-          wallNote: "Messages pinned here are visible only during this visit — refreshing clears them. To truly reach me, DM me on X or email guan5xue@gmail.com.",
-          anon: "A visitor", justNow: "just now", posted: "Pinned to the message wall.",
+          wallH: "Message wall", wallLive: "On-site messages · Live",
+          wallIntro: "Leave a message right here. Sign in with your <b>GitHub account</b> to write — it will appear on this wall for everyone who visits this page to see.",
+          wallNote: "Messages are saved in the GitHub repository's Discussions and won't disappear on refresh. No GitHub account? You can also DM me on X or email guan5xue@gmail.com.",
           seeContact: "Find me · Leave a message"
         },
         ja: {
@@ -819,13 +791,9 @@
           mailNote: "メールで連絡しても大丈夫です。進み具合の感想や、あなたの物語を、そのまま手紙のように送ってください。",
           mailBtn: "メールを送る",
           copyMailBtn: "メールアドレスをコピー", mailCopied: "コピーしました。メールアプリに貼ると手紙を書けます。", mailCopyFail: "コピーできませんでした。アドレスは guan5xue@gmail.com です",
-          wallH: "メッセージの壁", wallLive: "ゆっくり流れています",
-          wallM1A: "雲の上の故郷", wallM1: "メッセージの壁が開いたばかりです。下に一言書いて、この壁に貼ってください——故郷へ、旅立った人へ、そしてあなた自身へ。",
-          wallM2A: "雲の上の故郷", wallM2: "本当に私に読んでほしい言葉は、X の DM かメールで送ってください。この壁の言葉は、通りかかる人のための灯りです。",
-          namePh: "お名前（任意）", msgPh: "この壁に残す一言を書いてください…",
-          postBtn: "壁に貼る",
-          wallNote: "壁に貼った言葉は、この訪問の間だけ見えます。更新すると消えてしまいます。本当に届けたい方は X の DM か、guan5xue@gmail.com へメールを。",
-          anon: "ある訪問者", justNow: "たった今", posted: "壁に貼りました。",
+          wallH: "メッセージの壁", wallLive: "サイト内メッセージ · 接続済み",
+          wallIntro: "ここで直接メッセージを残せます。<b>GitHub アカウント</b>でログインすると書くことができ、このページを開いた誰もが読めるようになります。",
+          wallNote: "メッセージは GitHub リポジトリの Discussions に保存され、更新しても消えません。GitHub アカウントがない方は X の DM か、guan5xue@gmail.com へメールを。",
           seeContact: "私を見つける · メッセージ"
         },
         ko: {
@@ -837,13 +805,9 @@
           mailNote: "이메일로 연락해도 좋습니다. 소식에 대한 생각이나 당신의 이야기를 편지처럼 바로 보내 주세요.",
           mailBtn: "이메일 보내기",
           copyMailBtn: "이메일 주소 복사", mailCopied: "복사되었습니다. 메일 앱에 붙여 넣으면 편지를 쓸 수 있습니다.", mailCopyFail: "복사가 되지 않았습니다. 주소는 guan5xue@gmail.com입니다",
-          wallH: "메시지 벽", wallLive: "천천히 흐르는 중",
-          wallM1A: "구름 위의 고향", wallM1: "메시지 벽이 막 열렸습니다. 아래에 한 줄을 적어 이 벽에 붙여 보세요——고향을 위해, 떠난 사람을 위해, 그리고 당신 자신을 위해.",
-          wallM2A: "구름 위의 고향", wallM2: "제가 정말로 읽기를 바라는 말은 X DM이나 이메일로 보내 주세요. 이 벽의 글은 지나가는 사람을 위한 불빛입니다.",
-          namePh: "이름 (선택)", msgPh: "이 벽에 남길 한 줄을 적어 주세요…",
-          postBtn: "벽에 붙이기",
-          wallNote: "벽에 붙인 메시지는 이번 방문 동안만 보입니다. 새로고침하면 사라집니다. 정말 전하고 싶다면 X DM이나 guan5xue@gmail.com으로 이메일을 보내 주세요.",
-          anon: "한 방문자", justNow: "방금", posted: "메시지 벽에 붙였습니다.",
+          wallH: "메시지 벽", wallLive: "사이트 내 메시지 · 연결됨",
+          wallIntro: "바로 여기서 메시지를 남기세요. <b>GitHub 계정</b>으로 로그인하면 글을 쓸 수 있고, 이 페이지를 여는 누구나 볼 수 있습니다.",
+          wallNote: "메시지는 GitHub 저장소의 Discussions에 저장되어 새로고침해도 사라지지 않습니다. GitHub 계정이 없다면 X DM이나 guan5xue@gmail.com으로 이메일을 보내 주세요.",
           seeContact: "저 찾기 · 메시지 남기기"
         }
       };
@@ -876,8 +840,6 @@
         }
         var mailToastEl = document.getElementById("mailToast");
         if (mailToastEl) mailToastEl.textContent = "";
-        var wallToastEl = document.getElementById("wallToast");
-        if (wallToastEl) wallToastEl.textContent = "";
         var img = document.querySelector(".hero-img img");
         if (img) img.setAttribute("alt", t.heroAlt);
         document.getElementById("promoText").textContent = t.promo;
@@ -954,54 +916,26 @@
         }
       });
 
-      /* message wall: pin a message for this visit */
-      var wallScroll = document.getElementById("wallScroll");
-      document.getElementById("msgForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var ex = EXTRA[currentLang];
-        var nameEl = document.getElementById("msgName");
-        var textEl = document.getElementById("msgText");
-        var text = textEl.value.trim();
-        if (!text) { textEl.focus(); return; }
-        var name = nameEl.value.trim() || ex.anon;
-        var msg = document.createElement("div");
-        msg.className = "wall-msg mine";
-        var meta = document.createElement("div");
-        meta.className = "meta";
-        var b = document.createElement("b");
-        b.textContent = name;
-        var when = document.createElement("span");
-        when.textContent = ex.justNow;
-        meta.appendChild(b); meta.appendChild(when);
-        var p = document.createElement("p");
-        p.textContent = text;
-        msg.appendChild(meta); msg.appendChild(p);
-        wallScroll.appendChild(msg);
-        while (wallScroll.children.length > 30) wallScroll.removeChild(wallScroll.firstElementChild);
-        textEl.value = "";
-        document.getElementById("wallToast").textContent = ex.posted;
-        wallScroll.scrollTop = wallScroll.scrollHeight;
-      });
-
-      /* message wall: gentle auto-scroll, pauses on hover / touch / focus */
+      /* Giscus: keep its theme in sync with the system color scheme */
       (function () {
-        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduce) return;
-        var hoverPause = false, loopHoldUntil = 0;
-        wallScroll.addEventListener("pointerenter", function () { hoverPause = true; });
-        wallScroll.addEventListener("pointerleave", function () { hoverPause = false; });
-        wallScroll.addEventListener("focusin", function () { hoverPause = true; });
-        wallScroll.addEventListener("focusout", function () { hoverPause = false; });
-        wallScroll.addEventListener("touchstart", function () { loopHoldUntil = Date.now() + 4000; }, { passive: true });
-        setInterval(function () {
-          if (hoverPause || document.hidden || Date.now() < loopHoldUntil) return;
-          if (wallScroll.scrollHeight <= wallScroll.clientHeight + 4) return;
-          wallScroll.scrollTop += 0.6;
-          if (wallScroll.scrollTop + wallScroll.clientHeight >= wallScroll.scrollHeight - 2) {
-            loopHoldUntil = Date.now() + 2600;
-            setTimeout(function () { wallScroll.scrollTop = 0; }, 2600);
-          }
-        }, 40);
+        function syncGiscusTheme() {
+          var iframe = document.querySelector("iframe.giscus-frame");
+          if (!iframe || !iframe.contentWindow) return;
+          var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: dark ? "dark" : "light" } } },
+            "https://giscus.app"
+          );
+        }
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) mq.addEventListener("change", syncGiscusTheme);
+          else if (mq.addListener) mq.addListener(syncGiscusTheme);
+        }
+        window.addEventListener("message", function (e) {
+          if (e.origin !== "https://giscus.app") return;
+          syncGiscusTheme();
+        });
       })();
 
       applyLang("zh");
