@@ -15,7 +15,7 @@ Home Beyond the Clouds / 雲の上の故郷 / 구름 위의 고향
 ## 这个仓库里有什么
 
 - `index.html` — 云端故里宣传页（静态页，可直接用 GitHub Pages 打开）
-- `yun-duan-gu-li-shi-jie-she-ding.pdf` — 《云端故里 · 世界设定》
+- [世界设定 PDF](%20yun-duan-gu-li-shi-jie-she-ding.pdf) — 《云端故里 · 世界设定》
 
 ## GitHub Pages
 
