@@ -331,7 +331,7 @@
 .apply-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 #homeland-form button:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.apply-grid{grid-template-columns:1fr}}
-</style><style>#homeland-form select{display:block;width:100%;box-sizing:border-box;margin-top:.5rem;padding:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;min-height:48px}#homeland-form [hidden]{display:none!important}#location-help{font-size:.9rem;color:var(--muted);grid-column:1/-1}</style></head>
+</style><style>#homeland-form select{display:block;width:100%;box-sizing:border-box;margin-top:.5rem;padding:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;min-height:48px}#homeland-form [hidden]{display:none!important}#location-help{font-size:.9rem;color:var(--muted);grid-column:1/-1}</style><style>.project-stage{max-width:720px;margin:1.5rem auto;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left}.project-stage strong{color:var(--lamp);font-size:1rem}.project-stage p{margin:.5rem 0 0;font-size:1rem;line-height:1.7}.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:1.25rem 0}.hero-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}.faq-list details{border-bottom:1px solid var(--line);padding:1rem 0}.faq-list summary{cursor:pointer;font-size:1.05rem;font-weight:600;line-height:1.6;padding:.5rem 0}.faq-list p{font-size:1rem;line-height:1.8;color:var(--muted);max-width:75ch;margin:.75rem 0 1rem}.faq-list summary:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}html{scroll-padding-top:5rem}@media(max-width:600px){.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions a:first-child{grid-column:1/-1}.hero-actions a{font-size:.95rem;padding:.7rem}.project-stage{padding:1rem}}</style></head>
   <body>
     <div class="langbar">
       <div class="wrap langbar-in">
@@ -350,7 +350,8 @@
       <h1 data-i18n="title">云端故里</h1>
       <p class="subtitle" data-i18n="subtitle">云端故里 · 灯火长明</p>
       <p class="foreign" data-i18n="foreignNames">英文 <b>Home Beyond the Clouds</b>　·　日文 <b>雲の上の故郷</b>　·　韩文 <b>구름 위의 고향</b></p>
-      <p class="intro" data-i18n="intro">这里不是告别的地方，是团圆的另一个样子。在真实世界的位置上，重建你长大的小区，让离开的家人住进来，无病无痛，照常生活、工作、晒太阳。你随时可以回去看看，陪他们说说话，给他们带一束花、一壶茶。</p>
+      <p class="intro" data-i18n="intro">这里不是告别的地方，是团圆的另一个样子。我们希望以熟悉的地方和家人留下的记忆为起点，构想一个有家、有邻居、有日常的虚拟世界，让思念有一个可以抵达的地方。</p>
+<div class="project-stage" role="note"><strong data-i18n="stage">项目筹备中</strong><p data-i18n="stageP">目前开放项目介绍与共建登记，虚拟社区和家人互动正在筹备中。</p></div><nav class="hero-actions" aria-label="Project links"><a class="btn btn-lamp" href="#apply" data-i18n="join">参与共建</a><a class="btn btn-line" href="%20yun-duan-gu-li-shi-jie-she-ding.pdf" target="_blank" rel="noopener" data-i18n="pdfZh">中文设定 PDF</a><a class="btn btn-line" href="Home_Beyond_the_Clouds_World_Setting_EN_v1.1.pdf" target="_blank" rel="noopener" data-i18n="pdfEn">English PDF</a></nav>
     </header>
 
     <div class="hero-img">
@@ -432,8 +433,8 @@
       <!-- three steps -->
       <section aria-labelledby="steps-h">
         <div class="sec-head">
-          <h2 id="steps-h" data-i18n="stepsH">第一次回去，只需要三步</h2>
-          <p data-i18n="stepsSub">这是第一次体验的样子预览：建起你的小区，迎回一位家人，说上第一句话。</p>
+          <h2 id="steps-h" data-i18n="stepsH">我们设想的第一次回家</h2>
+          <p data-i18n="stepsSub">以下是未来体验的设想，尚未开放：建起小区、迎回一位家人的虚拟形象，再说上第一句话。</p>
         </div>
         <div class="steps">
           <article class="step">
@@ -505,6 +506,7 @@
 <p>两项授权均可不选。邮箱仅用于联系；请勿填写详细住址、证件号码等敏感信息。希望修改或撤回登记，可联系 guan5xue@gmail.com。</p>
 <button class="btn btn-lamp" type="submit">提交共建登记</button><p id="apply-result" role="status" aria-live="polite"></p>
 </form></section>
+<section id="faq" aria-labelledby="faq-h"><div class="sec-head"><h2 id="faq-h" data-i18n="faqH">你可能想问</h2></div><div class="faq-list"><details><summary data-i18n="q1">现在可以体验虚拟社区吗？</summary><p data-i18n="a1">还不可以。目前开放的是项目介绍和共建意向登记。虚拟社区、家人角色与持续互动仍在筹备中。</p></details><details><summary data-i18n="q2">登记之后会怎样？</summary><p data-i18n="a2">提交成功后，登记会进入待审核状态，由关关查看。登记不代表已经创建社区、角色或预约到体验名额；如需沟通，可通过你选填的邮箱联系。</p></details><details><summary data-i18n="q3">我的资料会公开吗？</summary><p data-i18n="a3">登记不会自动公开，两项展示授权默认不勾选，邮箱不作为公开展示内容。希望修改或撤回，可联系 guan5xue@gmail.com。下方留言墙是公开的，请勿在留言中填写私密信息。</p></details><details><summary data-i18n="q4">虚拟角色就是真实的家人吗？</summary><p data-i18n="a4">不是。未来角色是基于家人提供的资料构建的虚拟形象，不能代表逝者本人、真实意识或意愿。生成的虚拟日常也应与真实记忆明确区分。</p></details></div></section>
       <!-- contact + message wall -->
       <section aria-labelledby="contact-h" id="contact">
         <div class="sec-head">
@@ -891,6 +893,8 @@
       var currentLang = "zh";
       var currentDay = "morning";
 
+      var homepageCopy = {"zh":{"stage":"项目筹备中","stageP":"目前开放项目介绍与共建登记，虚拟社区和家人互动正在筹备中。","join":"参与共建","pdfZh":"中文设定 PDF","pdfEn":"English PDF","stepsH":"我们设想的第一次回家","stepsSub":"以下是未来体验的设想，尚未开放：建起小区、迎回一位家人的虚拟形象，再说上第一句话。","intro":"这里不是告别的地方，是团圆的另一个样子。我们希望以熟悉的地方和家人留下的记忆为起点，构想一个有家、有邻居、有日常的虚拟世界，让思念有一个可以抵达的地方。","faqH":"你可能想问","q1":"现在可以体验虚拟社区吗？","a1":"还不可以。目前开放的是项目介绍和共建意向登记。虚拟社区、家人角色与持续互动仍在筹备中。","q2":"登记之后会怎样？","a2":"提交成功后，登记会进入待审核状态，由关关查看。登记不代表已经创建社区、角色或预约到体验名额；如需沟通，可通过你选填的邮箱联系。","q3":"我的资料会公开吗？","a3":"登记不会自动公开，两项展示授权默认不勾选，邮箱不作为公开展示内容。希望修改或撤回，可联系 guan5xue@gmail.com。下方留言墙是公开的，请勿在留言中填写私密信息。","q4":"虚拟角色就是真实的家人吗？","a4":"不是。未来角色是基于家人提供的资料构建的虚拟形象，不能代表逝者本人、真实意识或意愿。生成的虚拟日常也应与真实记忆明确区分。"},"en":{"stage":"In preparation","stageP":"Explore the concept and register your interest. The virtual community and family interactions are still in preparation.","join":"Join the project","pdfZh":"Chinese PDF","pdfEn":"English PDF","stepsH":"An imagined first visit home","stepsSub":"A future experience, not yet available: create a neighborhood, welcome a virtual family character and begin a conversation.","intro":"This is not a place for goodbye. It is another way to imagine being together. Starting with familiar places and family memories, we hope to build a virtual world with homes, neighbors and ordinary days: somewhere a caring thought can arrive.","faqH":"Questions you may have","q1":"Can I experience the virtual community now?","a1":"Not yet. The project introduction and interest form are available. The virtual community, family characters and ongoing interactions are still in preparation.","q2":"What happens after I register?","a2":"Successful submissions go into a pending review queue for GuanGuan. Registration does not create a community or character, or reserve access. If needed, we may contact you using the optional email address you provide.","q3":"Will my information be public?","a3":"Registrations are not published automatically. Both display permissions are unchecked by default, and email addresses are not for public display. To request a change or withdrawal, contact guan5xue@gmail.com. The message wall below is public; please keep private information out of comments.","q4":"Are virtual characters the real family members?","a4":"No. Future characters would be virtual representations based on family-provided material, not the deceased person or their actual consciousness or wishes. Generated virtual scenes should be clearly distinguished from real memories."},"ja":{"stage":"準備中のプロジェクト","stageP":"現在はプロジェクト紹介と共同づくりへの関心登録を公開しています。仮想コミュニティと家族との交流機能は準備中です。","join":"共同づくりに参加","pdfZh":"中国語 PDF","pdfEn":"English PDF","stepsH":"私たちが思い描く、初めての帰郷","stepsSub":"今後の体験の構想です。まだ利用できません。街をつくり、家族の仮想の姿を迎え、最初の言葉を交わします。","intro":"ここは別れの場所ではなく、一緒にいることを思い描くもう一つの形です。慣れ親しんだ場所と家族の記憶を出発点に、家と隣人と日常のある仮想世界を構想しています。","faqH":"よくある質問","q1":"今、仮想コミュニティを体験できますか？","a1":"まだできません。現在は紹介ページと関心登録のみ公開しています。コミュニティ、家族のキャラクター、継続的な交流は準備中です。","q2":"登録するとどうなりますか？","a2":"送信された内容は確認待ちとなり、GuanGuan が確認します。登録は街やキャラクターの作成、体験枠の予約を意味しません。必要に応じて任意入力のメールへ連絡します。","q3":"情報は公開されますか？","a3":"自動公開はされません。二つの公開許可は初期状態で未選択です。メールは公開しません。変更・撤回は guan5xue@gmail.com へ。下のメッセージ欄は公開ですので、私的な情報を書き込まないでください。","q4":"仮想キャラクターは本当の家族ですか？","a4":"いいえ。家族から提供された資料に基づく仮想の姿であり、故人本人の意識や意思を表しません。生成した日常と実際の記憶は区別すべきものです。"},"ko":{"stage":"프로젝트 준비 중","stageP":"현재 프로젝트 소개와 공동 조성 관심 등록을 제공합니다. 가상 커뮤니티와 가족 교류 기능은 준비 중입니다.","join":"함께 만들기","pdfZh":"중국어 PDF","pdfEn":"English PDF","stepsH":"우리가 그리는 첫 귀가","stepsSub":"아직 제공되지 않는 미래 체험의 구상입니다. 동네를 만들고, 가족의 가상 모습을 맞이하고, 첫 대화를 나눕니다.","intro":"이곳은 작별의 장소가 아니라, 함께하는 모습을 상상하는 또 다른 방식입니다. 익숙한 장소와 가족의 기억에서 출발해 집과 이웃, 일상이 있는 가상 세계를 구상합니다.","faqH":"자주 묻는 질문","q1":"지금 가상 커뮤니티를 체험할 수 있나요?","a1":"아직은 아닙니다. 현재 소개 페이지와 관심 등록만 열려 있습니다. 가상 커뮤니티, 가족 캐릭터와 지속적인 교류는 준비 중입니다.","q2":"등록하면 어떻게 되나요?","a2":"제출 내용은 검토 대기 상태로 저장되고 GuanGuan이 확인합니다. 등록이 커뮤니티나 캐릭터 생성, 체험 기회 예약을 뜻하지는 않습니다. 필요한 경우 선택 입력한 이메일로 연락할 수 있습니다.","q3":"제 정보가 공개되나요?","a3":"자동 공개되지 않습니다. 두 공개 동의 항목은 기본적으로 선택되지 않으며 이메일은 공개 대상이 아닙니다. 변경이나 철회는 guan5xue@gmail.com으로 연락하세요. 아래 방명록은 공개되어 있으니 사적인 정보를 쓰지 마세요.","q4":"가상 캐릭터가 실제 가족인가요?","a4":"아닙니다. 가족이 제공한 자료로 만든 가상 모습이며 고인 본인이나 실제 의식, 의사를 대표하지 않습니다. 생성한 가상 일상과 실제 기억은 명확히 구분해야 합니다."}};
+      Object.keys(homepageCopy).forEach(function(lang){Object.assign(I18N[lang],homepageCopy[lang]);});
       function applyLang(lang) {
         var t = I18N[lang];
         if (!t) return;
@@ -1150,6 +1154,7 @@ country.addEventListener('change',changeCountry);province.addEventListener('chan
 form.addEventListener('reset',()=>{++request;setTimeout(()=>{country.name='country';city.name='city';cm.name='country';tm.name='city';activate(cm,false);activate(tm,false);city.hidden=false;city.required=true;city.disabled=true;city.replaceChildren(new Option('请先选择国家／地区',''));wrap.hidden=true;province.disabled=true;province.required=false;help.textContent='找不到所在地时，可选择“其他／手动填写”。';},0);});
 })();</script></body>
 </html>
+
 
 
 
