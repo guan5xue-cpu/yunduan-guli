@@ -292,11 +292,11 @@
       .music-dock{
         position:fixed;right:20px;bottom:20px;z-index:60;
         display:flex;flex-direction:column;align-items:flex-end;gap:7px;
-        max-width:min(350px,calc(100vw - 28px));
+        max-width:calc(100vw - 28px);
       }
       .music-caption{
         margin:0;font-size:13px;line-height:1.7;color:var(--muted);
-        text-align:right;letter-spacing:.04em;
+        text-align:right;letter-spacing:.04em;white-space:nowrap;max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;
         text-shadow:0 1px 8px var(--bg),0 0 3px var(--bg);
       }
       .music-credit{margin:0;font-size:11px;line-height:1.5;color:var(--muted);text-align:right}
@@ -1127,4 +1127,5 @@ f.reset();r.textContent='登记已收到，正在等待审核。谢谢你为故�
 }catch(err){r.textContent=err.name==='TimeoutError'?'等待时间较长，请先联系关关确认是否收到，避免重复提交。':err.message||'网络连接失败，请稍后重试。';}finally{button.disabled=false;}
 });})();</script></body>
 </html>
+
 
